@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Korea Salary &amp; Take-Home Pay Calculator | Smart Life Tools</title>
+<meta name="description" content="Estimate your 2027 monthly and annual take-home pay in South Korea after employee social insurance and estimated income tax. Free, no signup.">
+<link rel="canonical" href="https://hoonkj.github.io/salary-calculator/en.html">
+<link rel="alternate" hreflang="ko" href="https://hoonkj.github.io/salary-calculator/">
+<link rel="alternate" hreflang="en" href="https://hoonkj.github.io/salary-calculator/en.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#193548;font:16px/1.65 system-ui,-apple-system,sans-serif}main{max-width:850px;margin:auto;padding:20px}header,section{padding:24px;border-radius:18px;margin-bottom:16px}header{background:#153b52;color:white}h1{font-size:clamp(25px,5vw,36px);line-height:1.3;margin:8px 0 12px}h2{font-size:21px;margin:0 0 12px}section{background:white;border:1px solid #dce5e8}p{margin:10px 0}label{display:block;font-weight:650;margin:12px 0 4px}input,select,button{font:inherit;border-radius:9px;padding:12px;width:100%;border:1px solid #aabcc5;background:white;color:inherit}button{background:#146b63;color:white;border:0;font-weight:700;cursor:pointer;margin-top:12px}button.secondary{background:#e8f1f0;color:#14574f}button:hover{filter:brightness(.94)}:focus-visible{outline:3px solid #399e91;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.result{background:#e9f6f2;padding:20px;border-radius:12px}.big{font-size:clamp(25px,5vw,38px);font-weight:800;color:#11665b;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse}td,th{padding:10px 4px;border-bottom:1px solid #e0e7e9;text-align:right;vertical-align:top}td:first-child,th:first-child{text-align:left}small,.muted{color:#526773}a{color:#146b63}header small{color:#c6e2e4}#err{color:#a62929}footer{text-align:center;padding:15px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{color:#d9efee;text-decoration:none;font-size:13px;font-weight:650}.lang{border:1px solid #b8d6dd;border-radius:7px;color:white;text-decoration:none;padding:5px 12px;font-size:14px}details{margin-top:16px;padding:12px;background:#f3f7f8;border-radius:9px}summary{cursor:pointer;font-weight:650} .notice{padding:12px 14px;background:#fff8e7;border:1px solid #ecdbad;border-radius:9px;font-size:14px;margin-top:14px}.bar{height:12px;border-radius:8px;background:#c8d3d8;overflow:hidden;display:flex;margin:12px 0 6px}.bar span{background:#146b63;height:100%;display:block}.legend{display:flex;justify-content:space-between;font-size:13px;color:#526773;gap:8px}.money{font-variant-numeric:tabular-nums;white-space:nowrap} [hidden]{display:none!important} @media(max-width:520px){main{padding:12px}header,section{padding:17px}.grid{grid-template-columns:1fr;gap:0}td,th{font-size:14px}} @media print{body{background:white}main{padding:0}header{background:white;color:#193548}header a,header small,.actions,#share,#sharemsg,footer{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="top"><a class="brand" href="https://hoonkj.github.io/smart-life-tools/">SMART LIFE TOOLS</a><a class="lang" href="./index.html" lang="ko" hreflang="ko">한국어</a></div>
+<h1>2027 Korea Salary &amp; Take-Home Pay Calculator</h1>
+<p>Estimate your monthly and annual net salary after employee insurance contributions and estimated taxes in South Korea.</p>
+<small>Free to use · Korean won (KRW) · No registration</small>
+</header>
+<section><h2>Salary information</h2>
+<form id="form">
+<div class="grid">
+<div><label for="mode">Pay frequency</label><select id="mode"><option value="monthly">Monthly salary</option><option value="annual">Annual salary</option></select></div>
+<div><label for="pay">Gross salary (KRW)</label><input id="pay" type="number" inputmode="numeric" min="1" max="1200000000" step="1" value="3000000" required></div>
+<div><label for="free">Monthly tax-exempt pay (KRW)</label><input id="free" type="number" inputmode="numeric" min="0" step="1" value="200000" required></div>
+<div><label for="family">Eligible persons for basic deduction (including you)</label><input id="family" type="number" min="1" max="20" step="1" value="1" required></div>
+</div>
+<small>Enter the full amount in won: for example, 3,000,000 for a monthly salary of three million won. Only enter tax-exempt pay and family members that qualify under Korean tax rules.</small>
+<details><summary>Insurance assumptions &amp; manual income tax (optional)</summary>
+<div class="grid">
+<div><label for="emp">Employee employment insurance rate</label><select id="emp"><option value="1">1.0% — 2027 proposal scenario</option><option value="0.9">0.9% — existing-rate scenario</option></select></div>
+<div><label for="tax">Monthly income tax (KRW)</label><input id="tax" type="number" min="0" step="1" placeholder="Leave blank to estimate"></div>
+</div>
+<small>The proposed 1.0% rate is not treated as confirmed. Choose the rate applicable to your payroll.</small>
+</details>
+<div class="grid actions"><button type="submit">Calculate take-home pay</button><button type="reset" class="secondary">Reset example</button></div>
+<p id="err" role="alert"></p>
+</form>
+<noscript><p>Enable JavaScript to use this calculator.</p></noscript>
+</section>
+<section id="results" aria-live="polite" hidden><h2>Estimated results</h2>
+<div class="result"><div>Monthly take-home pay</div><div class="big" id="net">—</div><div>Annual take-home pay <strong id="annual">—</strong></div><div class="bar" aria-hidden="true"><span id="bar"></span></div><div class="legend"><span id="ratio"></span><span id="dedratio"></span></div></div>
+<table><thead><tr><th scope="col">Monthly breakdown</th><th scope="col">Amount (KRW)</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="muted" id="note"></p>
+<div class="grid actions"><button type="button" id="print" class="secondary">Print / save PDF</button><button type="button" id="copy" class="secondary">Copy results</button></div><p id="copymsg" role="status"></p>
+</section>
+<section><h2>2027 calculation assumptions</h2>
+<p>For a standard employee enrolled in Korean workplace social insurance. Reference information checked December 23, 2026; the employment insurance increase remains a proposal scenario in this calculator.</p>
+<table><thead><tr><th scope="col">Employee deduction</th><th scope="col">Rate used</th></tr></thead><tbody>
+<tr><td>National Pension (NPS)</td><td>5.0%</td></tr><tr><td>National Health Insurance (NHI)</td><td>3.595%</td></tr><tr><td>Long-term Care Insurance</td><td>Health premium × 13.90%</td></tr><tr><td>Employment Insurance</td><td>1.0% proposed / 0.9% scenario</td></tr></tbody></table>
+<p>National Pension uses the standard monthly income floor of KRW 410,000 and ceiling of KRW 6,590,000 valid through June 2027. The July 2027 limits may change. The annual estimate assumes the same settings for 12 equal monthly payments.</p>
+<p>Income tax is approximated using annual employment income deductions, basic deductions, insurance deductions, progressive tax rates and the employment income tax credit. It is not the National Tax Service monthly withholding table. A manually entered income tax amount replaces that estimate. Local income tax is estimated at 10% of income tax.</p>
+<p>Health and long-term care premium limits, reconciliations, bonuses, special exemptions, child tax credits and additional personal deductions are not included. Workers' compensation insurance is employer-funded and not deducted here.</p>
+<div class="notice"><strong>For international employees:</strong> Social insurance eligibility, tax residency, tax treaties and special tax arrangements may differ by nationality, visa and individual circumstances. This tool assumes ordinary employee coverage and standard resident income taxation; confirm your actual deductions with your employer or the relevant authority.</div>
+<h3>Official references</h3>
+<ul>
+<li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do?menuId=MN24001108" target="_blank" rel="noopener noreferrer">National Pension Service — contribution rates</a> · <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do" target="_blank" rel="noopener noreferrer">income limits</a></li>
+<li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971474" target="_blank" rel="noopener noreferrer">2027 health insurance rate</a></li>
+<li><a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156794935" target="_blank" rel="noopener noreferrer">2027 long-term care insurance decision</a></li>
+<li><a href="https://www.nhis.or.kr/lm/lmxsrv/data/ogLmPpView.do?seqn=88792" target="_blank" rel="noopener noreferrer">Employment insurance proposal (original Korean calculator reference)</a></li>
+<li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875" target="_blank" rel="noopener noreferrer">National Tax Service — employment income tax credit</a> · <a href="https://www.hometax.go.kr/" target="_blank" rel="noopener noreferrer">HomeTax</a></li>
+</ul>
+<small>Estimates only. Inputs are processed locally in your browser and are not sent to a server.</small>
+</section>
+<section><h2>More free calculators</h2><p><a href="https://hoonkj.github.io/smart-life-tools/">Browse Smart Life Tools</a></p><button id="share" type="button">Share calculator link</button><p id="sharemsg" role="status"></p></section>
+<footer>Smart Life Tools · South Korea</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), val=id=>Number($(id).value), won=n=>'KRW '+Math.round(n).toLocaleString('en-US'), cut=n=>Math.floor(n/10)*10;
+function incomeTax(annual,ins,family){
+ let a=annual;let d=a<=5e6?a*.7:a<=15e6?3.5e6+(a-5e6)*.4:a<=45e6?7.5e6+(a-15e6)*.15:a<=100e6?12e6+(a-45e6)*.05:14.75e6+(a-100e6)*.02;
+ let base=Math.max(0,a-Math.min(20e6,d)-ins*12-family*1.5e6);
+ let limits=[14e6,50e6,88e6,150e6,300e6,500e6,1e9,Infinity],rates=[.06,.15,.24,.35,.38,.4,.42,.45],prev=0,t=0;
+ for(let i=0;i<limits.length;i++){t+=Math.max(0,Math.min(base,limits[i])-prev)*rates[i];if(base<=limits[i])break;prev=limits[i]}
+ let cap=a<=33e6?740000:a<=70e6?Math.max(660000,740000-(a-33e6)*.008):a<=120e6?Math.max(500000,660000-(a-70e6)*.5):Math.max(200000,500000-(a-120e6)*.5);
+ return Math.max(0,t-Math.min(cap,t<=1.3e6?t*.55:715000+(t-1.3e6)*.3))/12;
+}
+function estimate(pay,mode,free,fam,emp,tax){
+ const gross=Math.round(pay/(mode==='annual'?12:1));
+ if(![gross,free,fam,emp].every(Number.isFinite)||gross<=0||free<0||free>gross||fam<1||fam>20||!Number.isInteger(fam)||![1,.9].includes(emp)||(tax!==null&&(!Number.isFinite(tax)||tax<0)))throw Error('Check your salary, tax-exempt amount, eligible persons and entered tax.');
+ const b=gross-free,p=b>0?cut(Math.min(6590000,Math.max(410000,Math.floor(b/1000)*1000))*.05):0,h=cut(b*.03595),l=cut(h*.139),e=cut(b*emp/100),ins=p+h+l+e,t=tax===null?cut(incomeTax(b*12,ins,fam)):Math.round(tax),local=cut(t*.1),ded=ins+t+local,net=gross-ded;
+ if(net<0)throw Error('Deductions exceed gross salary. Please check your inputs.');
+ return {gross,p,h,l,e,t,local,ded,net};
+}
+let resultText='';
+function calculate(){
+ try{
+ const emp=val('emp'),tax=$('tax').value===''?null:val('tax');
+ if(!$('form').checkValidity())throw Error('Please enter valid salary information.');
+ const r=estimate(val('pay'),$('mode').value,val('free'),val('family'),emp,tax);
+ const rows=[['Gross monthly salary',r.gross],['National Pension',r.p],['Health Insurance',r.h],['Long-term Care Insurance',r.l],['Employment Insurance',r.e],['Income Tax'+(tax===null?' (estimate)':' (manual)'),r.t],['Local Income Tax',r.local],['Total deductions',r.ded]];
+ $('err').textContent='';$('results').hidden=false;$('net').textContent=won(r.net);$('annual').textContent=won(r.net*12);
+ const pct=r.net/r.gross*100;$('bar').style.width=pct+'%';$('ratio').textContent='Take-home: '+pct.toFixed(1)+'%';$('dedratio').textContent='Deductions: '+(100-pct).toFixed(1)+'%';
+ $('rows').replaceChildren(...rows.map(([name,value])=>{const tr=document.createElement('tr'),td=document.createElement('td'),amt=document.createElement('td');td.textContent=name;amt.textContent=won(value);amt.className='money';tr.append(td,amt);return tr}));
+ const note='2027 estimate · Employment insurance: '+emp.toFixed(1)+'% ('+(emp===1?'proposal scenario':'existing-rate scenario')+') · Annual pay assumes 12 equal months.';
+ $('note').textContent=note;
+ resultText=['2027 Korea Salary & Take-Home Pay Calculator','Monthly take-home pay: '+won(r.net),'Annual take-home pay: '+won(r.net*12),...rows.map(([k,v])=>k+': '+won(v)),note].join('\n');
+ }catch(err){$('err').textContent=err.message;$('results').hidden=true;resultText='';}
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();calculate()});
+$('form').addEventListener('reset',()=>setTimeout(calculate,0));
+$('mode').addEventListener('change',()=>{const x=val('pay');$('pay').value=$('mode').value==='annual'?Math.round(x*12):Math.round(x/12);calculate()});
+$('form').addEventListener('input',e=>{if(e.target.id!=='mode')calculate()});
+$('print').onclick=()=>window.print();
+async function copyText(text){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return}catch(e){}}const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)throw Error('Copy unavailable');}
+$('copy').onclick=async()=>{try{await copyText(resultText);$('copymsg').textContent='Results copied.'}catch(e){$('copymsg').textContent='Copy unavailable; select and copy the result text manually.'}};
+$('share').onclick=async()=>{const url='https://hoonkj.github.io/salary-calculator/en.html';try{if(navigator.share)await navigator.share({title:document.title,url});else{await copyText(url);$('sharemsg').textContent='Calculator link copied.'}}catch(e){$('sharemsg').textContent=url}};
+calculate();
+</script>
+</body></html>
